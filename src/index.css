@@ -52,6 +52,12 @@ body {
   color: var(--color-muted);
 }
 
+.site-header .survey-progress {
+  margin-top: var(--space-s);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
 .app-main {
   display: flex;
   flex-direction: column;
@@ -157,8 +163,13 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+button:hover:not(:disabled) {
   background-color: var(--color-brand-hover);
+}
+
+button:disabled {
+  background-color: #7d8f86;
+  cursor: not-allowed;
 }
 
 .site-footer {

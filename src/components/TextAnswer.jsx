@@ -1,8 +1,11 @@
+import { useState } from "react";
+
 const TextAnswer = ({ questionId }) => {
   const textareaId = `question-${questionId}-answer`;
+  const [text, setText] = useState("");
 
   const handleChange = (event) => {
-    console.log(`Pregunta ${questionId}: ${event.target.value}`);
+    setText(event.target.value);
   };
 
   return (
@@ -13,6 +16,7 @@ const TextAnswer = ({ questionId }) => {
         name={`question-${questionId}`}
         rows={4}
         placeholder="Escribe tu respuesta aquí..."
+        value={text}
         onChange={handleChange}
       />
     </div>
